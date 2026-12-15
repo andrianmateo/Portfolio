@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrian A. Mateo — Junior Web Developer Portfolio</title>
+<meta name="description" content="Interactive portfolio of Andrian A. Mateo, BSCS student specializing in web development and database systems: project case studies, skills, and technical writing.">
+<link rel="icon" href="assets/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="game.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="mode-game">
+
+<!-- ================= GAME VIEW ================= -->
+<div id="game">
+  <div class="hud">
+    <img class="hud-photo" src="assets/photo.jpg" alt="Andrian A. Mateo">
+    <span class="hud-name">Andrian A. Mateo</span>
+    <span class="hud-level">Level <b id="lvl">1</b></span>
+    <div class="xp" aria-hidden="true"><div id="xpFill"></div></div>
+    <span class="hud-quest">Quest <b id="questCount">0/6</b></span>
+    <span class="hud-spacer"></span>
+    <button class="hud-btn" id="soundBtn" type="button">Sound off</button>
+    <button class="hud-btn gold" id="plainBtn" type="button">Plain Portfolio</button>
+  </div>
+  <div class="stage">
+    <canvas id="map" width="480" height="320" tabindex="0" aria-label="Village map. Walk with arrow keys or WASD, or use the Jump to buttons below."></canvas>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <p class="hint">Walk with the arrow keys or WASD. Click or tap a spot to go there. Press Enter on a door to reopen it.</p>
+  <nav class="jump" aria-label="Jump to a building">
+    <span>Jump to</span>
+    <button type="button" data-b="about">About</button>
+    <button type="button" data-b="skills">Skills</button>
+    <button type="button" data-b="works">Sample Works</button>
+    <button type="button" data-b="docs">Documents</button>
+    <button type="button" data-b="edu">Education</button>
+    <button type="button" data-b="contact">Contacts</button>
+  </nav>
+</div>
+
+<!-- ================= PLAIN VIEW (same content, also used inside the game's windows) ================= -->
+<div id="classic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#top">Andrian A. Mateo</a>
+    <ul>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Sample Works</a></li>
+      <li><a href="#writing">Documentation</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-btn" id="playBtn" type="button">🎮 Play game</button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">☾ Dark</button>
+  </div>
+</header>
+
+<main id="main">
+<!-- 1. HERO -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">BSCS · 3rd Year · Filamer Christian University</p>
+      <h1>Andrian A. Mateo</h1>
+      <p class="role">Target role: Junior Web Developer</p>
+      <p class="pitch">I build easy-to-use web systems that help small businesses replace paper and spreadsheets with accurate, organized records.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="assets/resume.pdf" download>Download PDF Resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/andrian-mateo-ab9396456/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/andrianmateo" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+      <p class="meta">Based in the Philippines · Open to internships and junior roles</p>
+    </div>
+    <img class="photo" src="assets/photo.jpg" alt="Portrait of Andrian A. Mateo">
+  </div>
+</section>
+
+<section id="education" class="edu">
+  <div class="container">
+    <p class="eyebrow">Education</p>
+    <h2>Where I studied</h2>
+    <ul class="timeline">
+      <li><span class="when">2024 – Present</span><b>Bachelor of Science in Computer Science</b><br>Filamer Christian University, Inc.</li>
+      <li><span class="when">2021 – 2022</span><b>Senior High School: TVL, Electric Installation Management</b><br>Capiz National High School</li>
+      <li><span class="when">2019 – 2020</span><b>Junior High School</b><br>Capiz National High School</li>
+      <li><span class="when">2012 – 2013</span><b>Elementary School</b><br>Plaridel East Elementary School</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="eyebrow">Skills matrix</p>
+    <h2>What I work with, and how well</h2>
+    <p class="lead">Grouped by domain and rated by familiarity, not by percentages, so you can see where I can contribute on day one and where I'm still growing.</p>
+    <div class="skill-grid">
+      <div class="card skill-group"><h3>Languages</h3><ul>
+        <li>Python <span class="tier t3">Confident</span></li>
+        <li>HTML &amp; CSS <span class="tier t3">Confident</span></li>
+        <li>SQL <span class="tier t3">Confident</span></li>
+        <li>JavaScript <span class="tier t2">Working</span></li>
+      </ul></div>
+      <div class="card skill-group"><h3>Frameworks &amp; UI</h3><ul>
+        <li>Django <span class="tier t3">Confident</span></li>
+        <li>Tailwind CSS <span class="tier t2">Working</span></li>
+        <li>Flowbite <span class="tier t2">Working</span></li>
+      </ul></div>
+      <div class="card skill-group"><h3>Databases</h3><ul>
+        <li>MySQL <span class="tier t3">Confident</span></li>
+        <li>Joins &amp; schema design <span class="tier t3">Confident</span></li>
+        <li>phpMyAdmin / MySQL CLI <span class="tier t2">Working</span></li>
+      </ul></div>
+      <div class="card skill-group"><h3>Tools &amp; Practice</h3><ul>
+        <li>Git &amp; GitHub <span class="tier t2">Working</span></li>
+        <li>XAMPP <span class="tier t2">Working</span></li>
+        <li>Technical writing / SOPs <span class="tier t2">Working</span></li>
+        <li>IT service management <span class="tier">Learning</span></li>
+      </ul></div>
+    </div>
+    <div class="legend">
+      <span><span class="tier t3">Confident</span> used in real projects, can work independently</span>
+      <span><span class="tier t2">Working</span> comfortable with some reference material</span>
+      <span><span class="tier">Learning</span> studying now, guided work</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CASE STUDIES -->
+<section id="projects">
+  <div class="container">
+    <p class="eyebrow">Flagship projects</p>
+    <h2>Sample works: two projects, from problem to result</h2>
+
+    <article class="card case" id="case-ims">
+      <div class="case-head">
+        <h3>INVENTORYMS — Inventory Management System</h3>
+        <p>A web app that lets small cafés and milk tea shops track beverage and dairy supplies.</p>
+        <div class="chips"><span class="chip">Django</span><span class="chip">MySQL</span><span class="chip">Tailwind CSS v4</span><span class="chip">Flowbite</span></div>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4>The problem</h4>
+          <p>Small beverage and dairy shops often track stock in notebooks or spreadsheets. Duplicate suppliers, mistyped categories and unnoticed shortages lead to wasted perishable stock and missed orders.</p>
+        </div>
+        <div>
+          <h4>Architecture &amp; tech choices</h4>
+          <ul>
+            <li><b>Django:</b> its ORM, forms and template inheritance let one developer ship a complete CRUD system quickly.</li>
+            <li><b>MySQL (XAMPP):</b> relational data (products → categories, suppliers) needs enforced relationships; it's free and runs on a shop owner's PC.</li>
+            <li><b>Tailwind + Flowbite:</b> consistent, responsive UI without writing custom CSS for every component.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>My contributions</h4>
+          <ul>
+            <li>Although this was a team project, I built the entire system myself, from database to interface.</li>
+            <li>Category and supplier management with duplicate prevention.</li>
+            <li>Auto-generated unique product SKUs; product list grouped by category.</li>
+            <li>Dark/light theme, live search and sortable tables.</li>
+            <li>Wrote the service-governance portfolio (SLA/OLA, KPIs, SOPs) for it.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results &amp; testing</h4>
+          <ul>
+            <li>Duplicate names are rejected regardless of letter case.</li>
+            <li>Phone numbers are normalized, so "0917 123 4567" and "09171234567" match as the same supplier.</li>
+            <li>Invalid forms keep what the user typed and highlight the problem field in red.</li>
+            <li>Live search filters results as you type.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-foot">
+        <a class="btn primary" href="https://github.com/andrianmateo" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </article>
+
+    <article class="card case" id="case-films">
+      <div class="case-head">
+        <h3>FiLMS — Filamer AI-Featured Learning Management System</h3>
+        <p>A learning platform where faculty upload a module and the system turns it into study tools for students.</p>
+        <div class="chips"><span class="chip">AI-assisted content</span><span class="chip">Web application</span><span class="chip todo">add your stack</span></div>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4>The problem</h4>
+          <p>Learning modules are long, and students find them time-consuming to review. Faculty rarely have time to hand-make summaries and practice questions for every module, so students are left without ready review materials.</p>
+        </div>
+        <div>
+          <h4>Architecture &amp; tech choices</h4>
+          <ul>
+            <li><b>Two sides:</b> faculty send a module in; students review the results.</li>
+            <li><b>AI processing step:</b> the system reads the module and generates a short summary, a quiz, flashcards and a matching-words activity.</li>
+            <li><b>Why this design:</b> one upload creates four review tools, so faculty effort stays the same while students get more practice.</li>
+            <li class="todo">Add your tech stack and why you chose it (framework, database, AI service).</li>
+          </ul>
+        </div>
+        <div>
+          <h4>My contributions</h4>
+          <ul>
+            <li>Designed and built the entire system by myself, from the faculty upload to the student review tools.</li>
+            <li>Built the module summarizer for a short, student-friendly version.</li>
+            <li>Built the generators for quizzes, flashcards and matching-words activities.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results &amp; testing</h4>
+          <ul>
+            <li>A single uploaded module produces a summary, a quiz, flashcards and a matching-words activity for students.</li>
+            <li>Students can review the same module in four different ways instead of rereading it.</li>
+            <li class="todo">Add real testing results (sample modules tried, feedback from classmates or faculty).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-foot">
+        <a class="btn primary" href="https://github.com/andrianmateo" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 4. DOCUMENTATION -->
+<section id="writing">
+  <div class="container">
+    <p class="eyebrow">Documentation artifact</p>
+    <h2>Technical and professional writing</h2>
+    <p class="lead">Samples written during this course: a developer guide, a cover letter and my resume.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-panel="p-guide">Developer Guide</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-cover">Cover Letter</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-resume">Resume</button>
+    </div>
+
+    <div class="card doc-panel doc active" id="p-guide">
+      <h3>INVENTORYMS Developer Guide: Local Setup</h3>
+      <p><b>Purpose:</b> get INVENTORYMS running on a new Windows computer in about 15 minutes. <b>Audience:</b> a new developer or classmate.</p>
+      <h3>Before you start</h3>
+      <table>
+        <tr><th>Need</th><th>Why</th></tr>
+        <tr><td>Python 3.10+</td><td>Runs Django</td></tr>
+        <tr><td>XAMPP (MySQL)</td><td>Hosts the database</td></tr>
+        <tr><td>Git</td><td>Downloads the code</td></tr>
+      </table>
+      <h3>Steps</h3>
+      <ol>
+        <li>Clone the project and open it:
+<pre>git clone https://github.com/andrianmateo/INVENTORYMS.git
+cd INVENTORYMS</pre></li>
+        <li>Create and activate a virtual environment:
+<pre>python -m venv venv
+venv\Scripts\activate</pre></li>
+        <li>Install dependencies: <code>pip install -r requirements.txt</code></li>
+        <li>Open XAMPP and click <b>Start</b> beside MySQL. In phpMyAdmin, create an empty database named <code>mateo_db</code>.</li>
+        <li>Create the tables: <code>python manage.py migrate</code></li>
+        <li>Create an admin login: <code>python manage.py createsuperuser</code></li>
+        <li>Start the app: <code>python manage.py runserver</code> and open <code>http://127.0.0.1:8000</code>.</li>
+      </ol>
+      <h3>Troubleshooting</h3>
+      <table>
+        <tr><th>Symptom</th><th>Likely cause → fix</th></tr>
+        <tr><td>"Can't connect to MySQL server"</td><td>MySQL isn't running → start it in XAMPP.</td></tr>
+        <tr><td>"Unknown database 'mateo_db'"</td><td>Database not created → do step 4.</td></tr>
+        <tr><td>Page has no styling</td><td>Rebuild Tailwind CSS or check static file settings.</td></tr>
+      </table>
+      <h3>Project layout</h3>
+      <p>The Django project is <code>mateosite</code>; the main app is <code>crud</code> (models, views, templates). Login pages extend <code>auth_base.html</code>; all other pages extend <code>base.html</code>, which includes the sidebar.</p>
+      <p><a href="assets/INVENTORYMS-Developer-Guide.pdf" download>Download this guide as PDF</a></p>
+    </div>
+
+    <div class="card doc-panel doc" id="p-cover">
+      <h3>Cover Letter (sample)</h3>
+      <p>Dear Hiring Manager,</p>
+      <p>I am a third-year BS Computer Science student at Filamer Christian University applying for the Junior Web Developer position at [Company Name]. I enjoy turning messy, manual business processes into simple web tools people can trust.</p>
+      <p>For my flagship project, INVENTORYMS, I built a Django and MySQL system that helps café and milk tea shops track their supplies. I added duplicate prevention, auto-generated product codes and live search so owners spend less time fixing records and more time serving customers. I also documented the system's service levels and procedures so that someone other than its author could support it.</p>
+      <p>I would bring the same care for clear communication and dependable results to your team. I would welcome the chance to discuss how I can contribute, and my résumé and projects are linked in this portfolio.</p>
+      <p>Sincerely,<br>Andrian A. Mateo</p>
+    </div>
+
+    <div class="card doc-panel doc" id="p-resume">
+      <h3>Resume</h3>
+      <p>My one-page resume is available as a PDF.</p>
+      <p><a class="btn primary" href="assets/resume.pdf" download>Download PDF Resume</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's work together</h2>
+    <p class="lead">I'm looking for an internship or junior role in web development. If you have a project or an opening, send me a message and I'll reply within two days.</p>
+    <div class="contact-grid">
+      <div class="card">
+        <h3>Reach me directly</h3>
+        <p>Email: <a href="mailto:andrianmateo28@gmail.com">andrianmateo28@gmail.com</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/andrian-mateo-ab9396456/" target="_blank" rel="noopener">linkedin.com/in/andrian-mateo-ab9396456</a></p>
+        <p>GitHub: <a href="https://github.com/andrianmateo" target="_blank" rel="noopener">github.com/andrianmateo</a></p>
+      </div>
+      <form id="contactForm" class="card">
+        <label>Your name <input name="name" required autocomplete="name"></label>
+        <label>Your email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Subject <input name="subject" placeholder="Internship opportunity"></label>
+        <label>Message <textarea name="message" required></textarea></label>
+        <button class="btn primary" type="submit">Send message</button>
+        <p class="form-note">This opens your email app with the message ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">© <span id="year"></span> Andrian A. Mateo · Built with HTML, CSS and JavaScript</div>
+</footer>
+</div>
+
+<!-- ================= GAME WINDOW ================= -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-bar">
+      <h2 id="modalTitle"></h2>
+      <button id="modalClose" class="hud-btn gold" type="button">Close ✕</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
